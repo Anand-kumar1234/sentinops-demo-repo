@@ -6,6 +6,9 @@ export function getTotalCalories(meals) {
 }
 
 export function getAverageProtein(meals) {
+  if (!Array.isArray(meals) || meals.length === 0) {
+    return 0;
+  }
   const total = meals.reduce((sum, meal) => sum + meal.protein, 0);
   return total / meals.length;
 }
