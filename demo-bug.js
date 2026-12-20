@@ -1,4 +1,7 @@
 export function getTotalCalories(meals) {
+  if (!Array.isArray(meals)) {
+    return 0;
+  }
   return meals.map((meal) => meal.calories).reduce((sum, cal) => sum + cal, 0);
 }
 
