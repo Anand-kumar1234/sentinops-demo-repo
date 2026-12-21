@@ -1,11 +1,14 @@
-export function getTotalCalories(meals) {
-  if (!Array.isArray(meals)) {
-    return 0;
-  }
-  return meals.map((meal) => meal.calories).reduce((sum, cal) => sum + cal, 0);
+// demo-bug.js
+
+export function getAverageProtein(userProfile) {
+  // Bug: meals array undefined hone par reduce() crash karta hai
+  const meals = userProfile.meals;
+  const totalProtein = meals.reduce((sum, meal) => {
+    return sum + meal.protein;
+  }, 0);
+
+  return totalProtein / meals.length;
 }
 
-export function getAverageProtein(meals) {
-  const total = meals.reduce((sum, meal) => sum + meal.protein, 0);
-  return total / meals.length;
-}
+// Example call jo crash karta hai:
+// getAverageProtein({});
